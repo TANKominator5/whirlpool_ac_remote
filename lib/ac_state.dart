@@ -6,13 +6,11 @@ class AcState extends ChangeNotifier {
   int _temp = 24;
   int _mode = 1; // 1 = Cool
   int _fanSpeed = 0; // 0 = Auto
-  bool _swing = false;
   bool _turbo = false;
 
   int get temp => _temp;
   int get mode => _mode;
   int get fanSpeed => _fanSpeed;
-  bool get swing => _swing;
   bool get turbo => _turbo;
 
   void togglePower() {
@@ -40,8 +38,7 @@ class AcState extends ChangeNotifier {
     _sendUpdates(WHIRLPOOL_CMD_FAN_SPEED);
   }
 
-  void setSwing(bool value) {
-    _swing = value;
+  void toggleSwing() {
     _sendUpdates(WHIRLPOOL_CMD_SWING);
   }
 
@@ -56,7 +53,6 @@ class AcState extends ChangeNotifier {
       temp: _temp,
       mode: _mode,
       fanSpeed: _fanSpeed,
-      swing: _swing,
       turbo: _turbo,
       cmd: cmd,
     );

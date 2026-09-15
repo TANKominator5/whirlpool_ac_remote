@@ -46,7 +46,7 @@ void main() {
     addTearDown(remote.dispose);
     remote.togglePower();
     remote.setTemp(25);
-    remote.setSwing(true);
+    remote.toggleSwing();
     remote.setTemp(26);
     remote.togglePower();
     await Future<void>.delayed(Duration.zero);
@@ -55,9 +55,28 @@ void main() {
     final frames = calls.map(decode).toList();
     expect(frames.map((frame) => frame[15]), [1, 2, 7, 2, 1]);
     expect(frames.map((frame) => frame[2] & 4), [4, 0, 0, 0, 4]);
+    expect(frames.map((frame) => frame[2] & 0x80), [0, 0, 0x80, 0, 0]);
+    expect(frames.map((frame) => frame[8] & 0x40), [0, 0, 0x40, 0, 0]);
     for (final frame in frames) {
       expect(frame[13], frame.sublist(2, 12).fold<int>(0, (a, b) => a ^ b));
       expect(frame[20], frame.sublist(14, 20).fold<int>(0, (a, b) => a ^ b));
+    }
+  });
+
+  testWidgets('every Swing tap sends the same toggle', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: RemoteScreen()));
+    for (var i = 0; i < 3; i++) {
+      await tester.tap(find.text('Toggle swing'));
+      await tester.pump();
+    }
+    expect(calls, hasLength(3));
+    final frames = calls.map(decode).toList();
+    for (final frame in frames) {
+      expect(frame[15], WHIRLPOOL_CMD_SWING);
+      expect(frame[2] & 0x80, 0x80);
+      expect(frame[8] & 0x40, 0x40);
+      expect(frame[2] & 4, 0);
+      expect(frame, frames.first);
     }
   });
 

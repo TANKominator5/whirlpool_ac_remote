@@ -29,7 +29,6 @@ List<int> buildWhirlpoolState({
   required int temp,
   required int mode,
   required int fanSpeed,
-  required bool swing,
   required bool turbo,
   required int cmd,
 }) {
@@ -62,7 +61,9 @@ List<int> buildWhirlpoolState({
   // Byte 2: bit0-1 fan, bit2 power-toggle pulse, bit7 swing1.
   final int fan = fanSpeed & 0x03;
   final bool powerToggle = cmd == WHIRLPOOL_CMD_POWER;
-  state[2] = fan | (powerToggle ? 0x04 : 0x00) | (swing ? 0x80 : 0x00);
+  // Swing bits request a toggle, not a persistent on/off state.
+  final bool swingToggle = cmd == WHIRLPOOL_CMD_SWING;
+  state[2] = fan | (powerToggle ? 0x04 : 0x00) | (swingToggle ? 0x80 : 0x00);
 
   // Byte 3
   // bit 0-2: mode, bit 4-7: temp
@@ -76,7 +77,7 @@ List<int> buildWhirlpoolState({
   }
 
   // Byte 8: bit6 swing2 mirrors swing1.
-  if (swing) {
+  if (swingToggle) {
     state[8] |= 0x40;
   }
 

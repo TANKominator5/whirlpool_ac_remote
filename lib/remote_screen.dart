@@ -83,12 +83,8 @@ class _RemoteScreenState extends State<RemoteScreen> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor:
-                        _acState.swing ? Colors.blue.shade100 : null,
-                  ),
-                  onPressed: () => _acState.setSwing(!_acState.swing),
-                  child: const Text('Swing'),
+                  onPressed: _acState.toggleSwing,
+                  child: const Text('Toggle swing'),
                 ),
                 const SizedBox(width: 20),
                 ElevatedButton(

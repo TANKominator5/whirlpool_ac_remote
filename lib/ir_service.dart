@@ -9,7 +9,6 @@ class IrService {
     required int temp,
     required int mode,
     required int fanSpeed,
-    required bool swing,
     required bool turbo,
     required int cmd,
   }) async {
@@ -18,7 +17,6 @@ class IrService {
         temp: temp,
         mode: mode,
         fanSpeed: fanSpeed,
-        swing: swing,
         turbo: turbo,
         cmd: cmd,
       );
@@ -28,7 +26,7 @@ class IrService {
       if (kDebugMode) {
         debugPrint(
           'IR cmd=0x${cmd.toRadixString(16)} b2=0x${state[2].toRadixString(16)} '
-          'temp=$temp mode=$mode fan=$fanSpeed swing=$swing turbo=$turbo',
+          'temp=$temp mode=$mode fan=$fanSpeed turbo=$turbo',
         );
       }
 
