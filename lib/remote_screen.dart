@@ -27,22 +27,18 @@ class _RemoteScreenState extends State<RemoteScreen> {
 
   @override
   Widget build(BuildContext context) {
-    bool isOn = _acState.power;
-
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Whirlpool AC Remote'),
-      ),
+      appBar: AppBar(title: const Text('Whirlpool AC Remote')),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
               '${_acState.temp}°C',
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 80,
                 fontWeight: FontWeight.bold,
-                color: isOn ? Colors.blue : Colors.grey,
+                color: Colors.blue,
               ),
             ),
             const SizedBox(height: 40),
@@ -51,27 +47,33 @@ class _RemoteScreenState extends State<RemoteScreen> {
               children: [
                 IconButton(
                   iconSize: 50,
-                  icon: Icon(
-                    isOn ? Icons.power_settings_new : Icons.power_settings_new_outlined,
-                    color: isOn ? Colors.green : Colors.red,
+                  tooltip: 'Toggle power',
+                  icon: const Icon(
+                    Icons.power_settings_new,
+                    color: Colors.blue,
                   ),
-                  onPressed: () {
-                    _acState.setPower(!isOn);
-                  },
+                  onPressed: _acState.togglePower,
                 ),
               ],
             ),
+            const Text('Power toggle (AC status unknown)'),
             const SizedBox(height: 20),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 ElevatedButton(
-                  onPressed: isOn ? () => _acState.setTemp(_acState.temp + 1) : null,
+                  onPressed:
+                      _acState.temp < 30
+                          ? () => _acState.setTemp(_acState.temp + 1)
+                          : null,
                   child: const Text('Temp ▲'),
                 ),
                 const SizedBox(width: 20),
                 ElevatedButton(
-                  onPressed: isOn ? () => _acState.setTemp(_acState.temp - 1) : null,
+                  onPressed:
+                      _acState.temp > 18
+                          ? () => _acState.setTemp(_acState.temp - 1)
+                          : null,
                   child: const Text('Temp ▼'),
                 ),
               ],
@@ -82,17 +84,19 @@ class _RemoteScreenState extends State<RemoteScreen> {
               children: [
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: isOn && _acState.swing ? Colors.blue.shade100 : null,
+                    backgroundColor:
+                        _acState.swing ? Colors.blue.shade100 : null,
                   ),
-                  onPressed: isOn ? () => _acState.setSwing(!_acState.swing) : null,
+                  onPressed: () => _acState.setSwing(!_acState.swing),
                   child: const Text('Swing'),
                 ),
                 const SizedBox(width: 20),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: isOn && _acState.turbo ? Colors.blue.shade100 : null,
+                    backgroundColor:
+                        _acState.turbo ? Colors.blue.shade100 : null,
                   ),
-                  onPressed: isOn ? () => _acState.setTurbo(!_acState.turbo) : null,
+                  onPressed: () => _acState.setTurbo(!_acState.turbo),
                   child: const Text('Turbo'),
                 ),
               ],
